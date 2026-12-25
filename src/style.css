@@ -8,6 +8,9 @@
 }
 :root {
   --night-sky: url("../assets/twilight.webp"); --day-sky: url("../assets/sunrise.webp");
+  --sky-position:61% 22%; --sky-size:cover;
+  --rise:opacity 2.1s cubic-bezier(.25,.55,.17,1);
+  --glass-light:linear-gradient(121deg,rgba(227,239,255,.17),rgba(164,194,229,.055) 52%,rgba(238,244,255,.1));
   color-scheme: dark;
   font: 15px/1.4 "DM Sans", system-ui, sans-serif;
   font-synthesis: none;
@@ -49,11 +52,11 @@ a { color:inherit }
 * { scrollbar-width:thin; scrollbar-color:rgba(238,246,255,.36) transparent }
 body>.sky,.landscape,.sky-shade,.stars,.sunbeam { position:fixed; inset:0; pointer-events:none }
 body>.sky { z-index:-1; overflow:hidden; background:#102138 }
-.landscape { background-size:cover; background-position:61% 22% }
+.landscape { background-size:var(--sky-size); background-position:var(--sky-position) }
 .twilight { background-image:var(--night-sky) }
 .dawn {
   background-image:var(--day-sky); opacity:0;
-  transition:opacity 2.1s cubic-bezier(.25,.55,.17,1);
+  transition:var(--rise);
 }
 .sky-shade {
   background:linear-gradient(180deg,rgba(4,14,34,.34),rgba(11,24,54,.04) 29%,rgba(8,17,35,.12) 53%,rgba(3,11,23,.38));
@@ -84,14 +87,13 @@ header {
 .frosted, .panel {
   -webkit-backdrop-filter:blur(23px) saturate(126%);
   backdrop-filter:blur(23px) saturate(126%);
-  background:
-    linear-gradient(121deg,rgba(227,239,255,.17),rgba(164,194,229,.055) 52%,rgba(238,244,255,.1)),
-    rgba(17,31,53,.48);
+  background:var(--glass-light),var(--tint,rgba(17,31,53,.48));
   border:1px solid var(--glass-edge);
   box-shadow:0 14px 36px -12px #030c2140,0 2px 6px -2px #06112724,
     inset 0 1px .5px #ffffff35,inset 1px 0 1px #ffffff0d,inset 0 -1px 1px #07112c23;
 }
 .panel {
+  --tint:rgba(17,31,53,.48);
   position:relative; min-width:0; border-radius:var(--radius); padding:var(--pad);
   isolation:isolate;
   transition:box-shadow .4s, border-color .4s;
@@ -104,6 +106,34 @@ header {
 @media (hover:hover) {
   .panel:hover { border-color:#e2f0ff70; box-shadow:0 15px 50px -20px #030b2560, inset 0 1px .5px #ffffff4d }
   .panel:hover::before { opacity:1 }
+}
+/* Some software renderers accept backdrop-filter but skip the blur. On
+   desktops, keep a softly focused copy of the scene inside the glass.
+   Fixed backgrounds follow the same crop as the wallpaper while scrolling.
+   Touch devices keep the native effect and avoid extra scrolling layers. */
+@property --gleam {
+  syntax:"<color>";
+  inherits:true;
+  initial-value:transparent;
+}
+@media (hover:hover) and (pointer:fine) {
+  .panel:not(.summit) {
+    overflow:clip; top:0;
+    transition:--gleam .4s, box-shadow .4s, border-color .4s;
+  }
+  .panel:not(.summit):hover { --gleam:#f3f8ff21 }
+  .panel:not(.summit)::before,.panel:not(.summit)::after {
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:-2;
+    background:
+      radial-gradient(320px circle at var(--sx,0px) var(--sy,0px),var(--gleam),transparent 84%),
+      var(--glass-light),linear-gradient(var(--tint),var(--tint)),var(--scene) var(--sky-position)/var(--sky-size) fixed;
+    filter:blur(20px) saturate(113%);
+    --scene:var(--night-sky); opacity:.96; transition:none;
+  }
+  .panel:not(.summit)::after { --scene:var(--day-sky); opacity:0; transition:var(--rise) }
+  body[data-scene="sunrise"] .panel:not(.summit)::after { opacity:.96 }
+  .appear .panel:not(.summit) { animation-name:glass-enter }
+  @keyframes glass-enter { from { top:11px; opacity:0 } }
 }
 header nav {
   display:flex; justify-content:center; gap:2px; padding:4px; border-radius:99px;

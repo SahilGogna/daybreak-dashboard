@@ -10,7 +10,7 @@
 .jump:not(:disabled):hover { background:#ffffff20 }
 .planner-grid,.insights-grid { display:grid; gap:var(--gap); grid-template-columns:minmax(0,1.8fr) minmax(316px,1fr) }
 .calendar-panel,.plan-side,.insights-grid .panel {
-  background-color:#1424429e; padding:calc(var(--pad)*1.25);
+  --tint:#1424429e; padding:calc(var(--pad)*1.25);
 }
 .calendar-panel { display:flex; flex-direction:column }
 .calendar-grid,.calendar-weekdays { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:clamp(6px,.62vw,12px) }

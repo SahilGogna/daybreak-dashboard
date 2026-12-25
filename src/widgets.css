@@ -1,11 +1,11 @@
 /* Interactive objects */
 .widget, .focus-box, .summit { display:flex; flex-direction:column }
 .widget { padding-bottom:calc(var(--pad) * .87) }
-.score { background-color:#1a274b66 }
-.water { background-color:#293f6261 }
-.sleep { background-color:#33315266 }
-.move { background-color:#39324b5c }
-.focus-box, .lists { background-color:#101e34a1 }
+.score { --tint:#1a274b66 }
+.water { --tint:#293f6261 }
+.sleep { --tint:#33315266 }
+.move { --tint:#39324b5c }
+.focus-box, .lists { --tint:#101e34a1 }
 .score-center { position:relative; flex:1; display:flex; min-height:0; align-items:center; justify-content:center; border-radius:50% }
 .score-ring { position:absolute; height:91%; max-width:100%; aspect-ratio:1; overflow:visible; --progress:0; color:#e9edfa }
 .score-center:hover .ring-dot { filter:drop-shadow(0 0 6px #ffe5b0) }
@@ -161,7 +161,7 @@ button.measure:hover strong { color:var(--accent-light) }
 .week-dots .on { background:var(--accent); box-shadow:0 0 4px var(--accent-faint) }
 .timeline {
   margin-top:var(--gap); min-height:clamp(62px,8.7svh,95px); display:flex; align-items:center; gap:calc(var(--pad) * 1.2);
-  padding:10px calc(var(--pad) * 1.26); background-color:#0d1c34a6; border-radius:calc(var(--radius) * .84);
+  padding:10px calc(var(--pad) * 1.26); --tint:#0d1c34a6; border-radius:calc(var(--radius) * .84);
 }
 .year-title { display:flex; flex-direction:column; gap:1px; min-width:clamp(64px,5.8vw,96px); border-right:1px solid var(--line); padding-right:20px }
 .year-title b { line-height:1.12; font-size:clamp(21px,1.6vw,28px); font-weight:620; letter-spacing:-.85px }
