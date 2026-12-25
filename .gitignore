@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+.env*
+coverage/
+playwright-report/
+test-results/
+*.log
+daybreak-backup*.json
+
+dist/
