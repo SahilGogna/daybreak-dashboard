@@ -123,8 +123,8 @@
   function updateWater(day,goal) {
     const fraction = clamp(day.water / goal.water,0,1);
     const y = 143 - 114 * fraction;
-    $('#liquid-bound').style.transform = `translateY(${y - 150}px)`;
-    $('#meniscus').style.transform = `translateY(${y}px)`;
+    // The clip and surface share the same starting point and travel together.
+    $('.glass-art').style.setProperty('--level',y+'px');
     $('#meniscus').style.opacity = day.water ? 1 : 0;
     $('#liquid-bound').style.visibility = day.water ? 'visible':'hidden';
     $('.pour').style.clipPath = `inset(0 0 ${Math.max(0,150-y-10)}px)`;

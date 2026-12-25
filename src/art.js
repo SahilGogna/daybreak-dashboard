@@ -70,7 +70,7 @@
           <stop offset=".7" stop-color="#316bb8"/><stop offset=".8" stop-color="#083b78"/><stop offset="1" stop-color="#c4edff"/>
         </linearGradient>
         <clipPath id="cup-inside"><path d="M16 16H108L94 143Q92 150 62 150T30 143Z"/></clipPath>
-        <clipPath id="cup-liquid"><rect id="liquid-bound" x="0" width="124" y="150" height="143"/></clipPath>
+        <clipPath id="cup-liquid"><rect id="liquid-bound" x="0" width="124" y="0" height="150"/></clipPath>
       </defs>
       <ellipse cx="62" cy="156" rx="38" ry="6" fill="#091a35" opacity=".42" style="filter:blur(4px)"/>
       <path d="M12 14L27 151C28 162 96 162 97 151L112 14" fill="url(#cup-wall)" stroke="#b9d8f6" stroke-width="1.2"/>
@@ -117,7 +117,7 @@
     </svg><div class="moon-face"><span></span></div>`;
   }
   function summitTrail() {
-    // Coordinates trace the snow ridge in the accompanying 3:1 photograph.
+    // Coordinates trace the snow ridge in the accompanying 3:1 illustration.
     return `<svg class="trail" viewBox="0 0 1260 420" preserveAspectRatio="none" aria-hidden="true">
       <defs><filter id="spark" x="-70%" y="-70%" width="240%" height="240%">
         <feGaussianBlur stdDeviation="6"/></filter></defs>

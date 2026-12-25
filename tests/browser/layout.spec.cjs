@@ -86,3 +86,22 @@ test('essential controls have accessible names and valid semantics',async ({page
   }
   expect(issues).toEqual([]);
 });
+
+test('the water surface and fill move together throughout the opening animation',async ({page}) => {
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/');
+  const frames = await page.evaluate(() => {
+    const top = document.getElementById('meniscus');
+    const fill = document.getElementById('liquid-bound');
+    const translate = node => new DOMMatrixReadOnly(getComputedStyle(node).transform).m42;
+    const transitions = [top,fill].flatMap(el=>el.getAnimations()).filter(a => a.transitionProperty === 'transform');
+    transitions.forEach(a => a.pause());
+    return [0,.1,.25,.5,.8,1].map(fraction => {
+      for (const a of transitions) a.currentTime = a.effect.getTiming().duration * fraction;
+      return [translate(top), translate(fill) + fill.y.baseVal.value];
+    });
+  });
+  for (const [surface,fill] of frames) expect(fill).toBeCloseTo(surface,1);
+  expect(frames[0][0]).toBeGreaterThan(frames.at(-1)[0]);
+  expect(frames.at(-1)[0]).toBeCloseTo(57.5,1);
+});

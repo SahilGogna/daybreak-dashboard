@@ -26,7 +26,7 @@
 .cup { margin:clamp(6px,1svh,12px) 0 2px }
 .glass-art { filter:drop-shadow(0 5px 11px #15487445); transition:transform .5s var(--spring) }
 .cup:hover .glass-art { transform:translateY(-2px) }
-#meniscus,#liquid-bound { transition:transform .83s cubic-bezier(.18,.72,.28,1),opacity .3s; transform:translateY(145px) }
+#meniscus,#liquid-bound { transition:transform .83s cubic-bezier(.18,.72,.28,1),opacity .3s; transform:translateY(var(--level,145px)) }
 .air { animation:bubble var(--span) ease-in infinite; animation-delay:var(--wait) }
 .pour { opacity:0; transform-origin:top }
 .pouring .slosh { animation:slosh .84s ease-out; transform-origin:62px 0 }
